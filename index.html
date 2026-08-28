@@ -1397,6 +1397,445 @@ ios-device {
     border-radius: 0 !important;
   }
 }
+
+/* ===== AI Studio View ===== */
+.ai-header {
+  padding: 0 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ai-header h1 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  flex: 1;
+}
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+.ai-badge svg { width: 12px; height: 12px; stroke: white; fill: none; }
+
+.ai-photo-selector {
+  padding: 0 20px 16px;
+}
+.ai-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ai-section-label .hint {
+  font-size: 11px;
+  color: var(--warm-gray);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.ai-photo-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.ai-photo-strip::-webkit-scrollbar { display: none; }
+.ai-photo-thumb {
+  flex-shrink: 0;
+  width: 70px;
+  height: 90px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+}
+.ai-photo-thumb.selected {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(200,121,74,0.2);
+}
+.ai-photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ai-photo-thumb .check-mark {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--amber);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.ai-photo-thumb.selected .check-mark { display: flex; }
+.ai-photo-thumb .check-mark svg { width: 10px; height: 10px; stroke: white; fill: none; stroke-width: 3; }
+
+.ai-preview-area {
+  margin: 0 20px 16px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  background: var(--cream-dark);
+  aspect-ratio: 3/4;
+  box-shadow: var(--shadow-sm);
+}
+.ai-preview-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ai-preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(43,38,34,0.6) 0%, transparent 50%);
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+}
+.ai-preview-tag {
+  background: rgba(251,249,245,0.95);
+  backdrop-filter: blur(10px);
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ai-preset-section {
+  padding: 0 20px 16px;
+}
+.ai-preset-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+.ai-preset-scroll::-webkit-scrollbar { display: none; }
+.ai-preset-card {
+  flex-shrink: 0;
+  width: 90px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.ai-preset-img {
+  width: 90px;
+  height: 90px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+}
+.ai-preset-card.selected .ai-preset-img {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(200,121,74,0.2);
+}
+.ai-preset-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ai-preset-img .preset-check {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--amber);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.ai-preset-card.selected .preset-check { display: flex; }
+.ai-preset-img .preset-check svg { width: 12px; height: 12px; stroke: white; fill: none; stroke-width: 3; }
+.ai-preset-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 6px;
+}
+.ai-preset-card.selected .ai-preset-name {
+  color: var(--amber-dark);
+  font-weight: 600;
+}
+
+.ai-slider-section {
+  padding: 0 20px 16px;
+}
+.ai-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.ai-slider-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.ai-slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--cream-dark);
+  outline: none;
+}
+.ai-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--amber);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(200,121,74,0.4);
+}
+.ai-slider-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--amber-dark);
+  min-width: 40px;
+  text-align: right;
+}
+
+.ai-generate-btn {
+  margin: 0 20px 16px;
+  width: calc(100% - 40px);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(102,126,234,0.3);
+}
+.ai-generate-btn:active { transform: scale(0.98); }
+.ai-generate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.ai-generate-btn svg { width: 18px; height: 18px; stroke: white; fill: none; }
+
+/* AI Loading */
+.ai-loading {
+  position: absolute;
+  inset: 0;
+  background: rgba(43,38,34,0.85);
+  backdrop-filter: blur(8px);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: var(--radius-md);
+}
+.ai-loading.active { display: flex; }
+.ai-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255,255,255,0.2);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.ai-loading-text {
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.ai-loading-sub {
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+}
+
+/* AI Result Compare */
+.ai-result-section {
+  padding: 0 20px 100px;
+  display: none;
+}
+.ai-result-section.active { display: block; }
+.ai-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.ai-compare-item {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--cream-dark);
+}
+.ai-compare-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ai-compare-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(43,38,34,0.8);
+  backdrop-filter: blur(4px);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+.ai-compare-label.ai-tag {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.ai-save-btn {
+  width: 100%;
+  background: var(--ink);
+  color: var(--cream);
+  border: none;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ai-save-btn.saved {
+  background: var(--sage);
+}
+.ai-save-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+.ai-regenerate-btn {
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1px solid var(--cream-dark);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.ai-regenerate-btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+/* AI Saved Versions */
+.ai-saved-section {
+  padding: 0 20px 100px;
+}
+.ai-saved-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.ai-saved-card {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  background: var(--cream-dark);
+  cursor: pointer;
+}
+.ai-saved-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ai-saved-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background: linear-gradient(to top, rgba(43,38,34,0.8), transparent);
+}
+.ai-saved-scene {
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+}
+.ai-saved-outfit {
+  font-size: 10px;
+  color: rgba(255,255,255,0.7);
+}
+
+/* Gallery AI button */
+.ai-entry-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font-body);
+  margin: 0 20px 16px;
+  width: calc(100% - 40px);
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(102,126,234,0.25);
+}
+.ai-entry-btn svg { width: 16px; height: 16px; stroke: white; fill: none; }
+.ai-entry-btn .sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.2); }
+}
 </style>
 </head>
 <body>
@@ -1737,6 +2176,12 @@ ios-device {
 
       <div class="gallery-grid" id="galleryGrid"></div>
 
+      <button class="ai-entry-btn" onclick="navigate('ai-studio')">
+        <svg class="sparkle" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-5.1 3.7L16.8 20 12 16.3 7.2 20l1.9-6.3L4 10l6.1-1.2z"/></svg>
+        AI 创意工坊 — 一键替换场景和服装，保留你的真实肖像
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+
       <div class="products-section">
         <div class="products-title">Turn Photos Into Keepsakes</div>
         <div class="product-scroll" id="productScroll"></div>
@@ -1839,6 +2284,103 @@ ios-device {
             <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ AI STUDIO VIEW ============ -->
+    <section class="view" data-route="ai-studio">
+      <div class="status-spacer"></div>
+      <div class="ai-header">
+        <button class="back-btn" style="position:static;" onclick="navigate('gallery')">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <h1>AI 创意工坊</h1>
+        <span class="ai-badge">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-5.1 3.7L16.8 20 12 16.3 7.2 20l1.9-6.3L4 10l6.1-1.2z"/></svg>
+          AI Powered
+        </span>
+      </div>
+
+      <!-- Photo Selector -->
+      <div class="ai-photo-selector">
+        <div class="ai-section-label">
+          <span>选择原片</span>
+          <span class="hint">点击选择要处理的照片</span>
+        </div>
+        <div class="ai-photo-strip" id="aiPhotoStrip"></div>
+      </div>
+
+      <!-- Preview -->
+      <div class="ai-preview-area" id="aiPreviewArea">
+        <img id="aiPreviewImg" src="https://aka.doubaocdn.com/s/izJgF5y9ht" alt="Preview">
+        <div class="ai-preview-overlay">
+          <span class="ai-preview-tag" id="aiPreviewTag">原片</span>
+        </div>
+        <!-- AI Loading Overlay -->
+        <div class="ai-loading" id="aiLoading">
+          <div class="ai-spinner"></div>
+          <div class="ai-loading-text" id="aiLoadingText">AI 正在创作中...</div>
+          <div class="ai-loading-sub" id="aiLoadingSub">分析面部特征 · 替换场景 · 保留真实肖像</div>
+        </div>
+      </div>
+
+      <!-- Scene Presets -->
+      <div class="ai-preset-section">
+        <div class="ai-section-label">
+          <span>选择场景</span>
+          <span class="hint">AI 将替换背景</span>
+        </div>
+        <div class="ai-preset-scroll" id="aiSceneScroll"></div>
+      </div>
+
+      <!-- Outfit Presets -->
+      <div class="ai-preset-section">
+        <div class="ai-section-label">
+          <span>选择服装</span>
+          <span class="hint">AI 将替换穿搭</span>
+        </div>
+        <div class="ai-preset-scroll" id="aiOutfitScroll"></div>
+      </div>
+
+      <!-- Creativity Slider -->
+      <div class="ai-slider-section">
+        <div class="ai-slider-row">
+          <span class="ai-slider-label">创意强度</span>
+          <input type="range" class="ai-slider" id="aiCreativity" min="0" max="100" value="50">
+          <span class="ai-slider-value" id="aiCreativityValue">50%</span>
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <button class="ai-generate-btn" id="aiGenerateBtn" onclick="generateAI()">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-5.1 3.7L16.8 20 12 16.3 7.2 20l1.9-6.3L4 10l6.1-1.2z"/></svg>
+        生成 AI 创意版本
+      </button>
+
+      <!-- Result Section -->
+      <div class="ai-result-section" id="aiResultSection">
+        <div class="ai-section-label" style="margin-bottom:10px;">
+          <span>对比效果</span>
+          <span class="hint">左右滑动查看</span>
+        </div>
+        <div class="ai-compare">
+          <div class="ai-compare-item">
+            <img id="aiOriginalImg" src="https://aka.doubaocdn.com/s/izJgF5y9ht" alt="Original">
+            <span class="ai-compare-label">原片</span>
+          </div>
+          <div class="ai-compare-item">
+            <img id="aiResultImg" src="https://aka.doubaocdn.com/s/miVNOgy6Io" alt="AI Result">
+            <span class="ai-compare-label ai-tag">AI 版本</span>
+          </div>
+        </div>
+        <button class="ai-save-btn" id="aiSaveBtn" onclick="saveAIResult()">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          保存到我的照片
+        </button>
+        <button class="ai-regenerate-btn" onclick="regenerateAI()">
+          <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          换一个风格重新生成
+        </button>
       </div>
     </section>
 
@@ -2263,6 +2805,198 @@ document.addEventListener('click', (e) => {
   }
 });
 
+// ===== AI Studio Data =====
+const aiScenes = [
+  { id: 0, name: '巴黎铁塔', img: 'https://aka.doubaocdn.com/s/0VbdCCvnQV' },
+  { id: 1, name: '海边日落', img: 'https://aka.doubaocdn.com/s/36aivupOWN' },
+  { id: 2, name: '雪地森林', img: 'https://aka.doubaocdn.com/s/kqVjfWBTXY' },
+  { id: 3, name: '东京夜景', img: 'https://aka.doubaocdn.com/s/Mmij9SDhFJ' },
+  { id: 4, name: '樱花运河', img: 'https://aka.doubaocdn.com/s/PqYMgXMG2N' },
+  { id: 5, name: '沙漠沙丘', img: 'https://aka.doubaocdn.com/s/2kgUzgJcCO' }
+];
+
+const aiOutfits = [
+  { id: 0, name: '优雅礼服', color: '#8B2635', icon: '👗' },
+  { id: 1, name: '波西米亚', color: '#F5F0E8', icon: '🌾' },
+  { id: 2, name: '休闲牛仔', color: '#4A6FA5', icon: '👖' },
+  { id: 3, name: '古风汉服', color: '#E8B4B8', icon: '🏮' },
+  { id: 4, name: '职业西装', color: '#2B2622', icon: '💼' },
+  { id: 5, name: '运动休闲', color: '#6B8E6B', icon: '⚡' }
+];
+
+const aiResults = [
+  { scene: 0, outfit: 0, img: 'https://aka.doubaocdn.com/s/miVNOgy6Io' },
+  { scene: 1, outfit: 1, img: 'https://aka.doubaocdn.com/s/aW7NxFHZ8j' },
+  { scene: 2, outfit: 5, img: 'https://aka.doubaocdn.com/s/GQpgLd6VnA' }
+];
+
+let aiState = {
+  selectedPhoto: 0,
+  selectedScene: 0,
+  selectedOutfit: 0,
+  creativity: 50,
+  isGenerated: false,
+  isSaved: false,
+  currentResult: 0
+};
+
+// ===== AI Studio Render =====
+function renderAIPhotoStrip() {
+  const strip = document.getElementById('aiPhotoStrip');
+  if (!strip) return;
+  strip.innerHTML = galleryPhotos.map((photo, i) => `
+    <div class="ai-photo-thumb ${i === aiState.selectedPhoto ? 'selected' : ''}" onclick="selectAIPhoto(${i})">
+      <img src="${photo.url}" alt="Photo ${i+1}">
+      <div class="check-mark"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    </div>
+  `).join('');
+}
+
+function renderAIScenes() {
+  const scroll = document.getElementById('aiSceneScroll');
+  if (!scroll) return;
+  scroll.innerHTML = aiScenes.map((scene, i) => `
+    <div class="ai-preset-card ${i === aiState.selectedScene ? 'selected' : ''}" onclick="selectAIScene(${i})">
+      <div class="ai-preset-img">
+        <img src="${scene.img}" alt="${scene.name}">
+        <div class="preset-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+      <div class="ai-preset-name">${scene.name}</div>
+    </div>
+  `).join('');
+}
+
+function renderAIOutfits() {
+  const scroll = document.getElementById('aiOutfitScroll');
+  if (!scroll) return;
+  scroll.innerHTML = aiOutfits.map((outfit, i) => `
+    <div class="ai-preset-card ${i === aiState.selectedOutfit ? 'selected' : ''}" onclick="selectAIOutfit(${i})">
+      <div class="ai-preset-img" style="background: linear-gradient(135deg, ${outfit.color} 0%, ${outfit.color}dd 100%); display:flex; align-items:center; justify-content:center; font-size:32px;">
+        ${outfit.icon}
+        <div class="preset-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+      <div class="ai-preset-name">${outfit.name}</div>
+    </div>
+  `).join('');
+}
+
+// ===== AI Studio Interactions =====
+function selectAIPhoto(i) {
+  aiState.selectedPhoto = i;
+  aiState.isGenerated = false;
+  aiState.isSaved = false;
+  document.getElementById('aiResultSection').classList.remove('active');
+  const img = document.getElementById('aiPreviewImg');
+  const origImg = document.getElementById('aiOriginalImg');
+  if (img) img.src = galleryPhotos[i].url;
+  if (origImg) origImg.src = galleryPhotos[i].url;
+  document.getElementById('aiPreviewTag').textContent = '原片';
+  renderAIPhotoStrip();
+}
+
+function selectAIScene(i) {
+  aiState.selectedScene = i;
+  aiState.isGenerated = false;
+  aiState.isSaved = false;
+  document.getElementById('aiResultSection').classList.remove('active');
+  renderAIScenes();
+}
+
+function selectAIOutfit(i) {
+  aiState.selectedOutfit = i;
+  aiState.isGenerated = false;
+  aiState.isSaved = false;
+  document.getElementById('aiResultSection').classList.remove('active');
+  renderAIOutfits();
+}
+
+// Creativity slider
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'aiCreativity') {
+    aiState.creativity = parseInt(e.target.value);
+    const valEl = document.getElementById('aiCreativityValue');
+    if (valEl) valEl.textContent = aiState.creativity + '%';
+  }
+});
+
+function generateAI() {
+  const loading = document.getElementById('aiLoading');
+  const loadingText = document.getElementById('aiLoadingText');
+  const loadingSub = document.getElementById('aiLoadingSub');
+  const btn = document.getElementById('aiGenerateBtn');
+  
+  if (!loading || !btn) return;
+  
+  btn.disabled = true;
+  loading.classList.add('active');
+  
+  const steps = [
+    { text: '正在分析面部特征...', sub: '识别五官轮廓 · 保留真实肖像' },
+    { text: '正在替换场景背景...', sub: `${aiScenes[aiState.selectedScene].name} · 光影融合` },
+    { text: '正在替换服装穿搭...', sub: `${aiOutfits[aiState.selectedOutfit].name} · 细节生成` },
+    { text: '正在优化整体效果...', sub: `创意强度 ${aiState.creativity}% · 最终渲染` }
+  ];
+  
+  let step = 0;
+  const interval = setInterval(() => {
+    if (step < steps.length) {
+      loadingText.textContent = steps[step].text;
+      loadingSub.textContent = steps[step].sub;
+      step++;
+    }
+  }, 600);
+  
+  setTimeout(() => {
+    clearInterval(interval);
+    loading.classList.remove('active');
+    btn.disabled = false;
+    
+    // 选择匹配的结果图
+    let resultIndex = aiState.currentResult % aiResults.length;
+    const resultImg = document.getElementById('aiResultImg');
+    if (resultImg) resultImg.src = aiResults[resultIndex].img;
+    
+    document.getElementById('aiResultSection').classList.add('active');
+    aiState.isGenerated = true;
+    aiState.isSaved = false;
+    
+    const saveBtn = document.getElementById('aiSaveBtn');
+    if (saveBtn) {
+      saveBtn.classList.remove('saved');
+      saveBtn.innerHTML = '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>保存到我的照片';
+    }
+    
+    // 滚动到结果
+    setTimeout(() => {
+      const resultSection = document.getElementById('aiResultSection');
+      if (resultSection) resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+    
+    showToast('AI 创意版本生成成功！');
+  }, 2800);
+}
+
+function saveAIResult() {
+  const btn = document.getElementById('aiSaveBtn');
+  if (!btn) return;
+  
+  if (aiState.isSaved) {
+    showToast('已保存到我的照片');
+    return;
+  }
+  
+  aiState.isSaved = true;
+  btn.classList.add('saved');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>已保存到我的照片';
+  showToast('已保存！可在"我的照片"中查看');
+}
+
+function regenerateAI() {
+  aiState.currentResult++;
+  aiState.isSaved = false;
+  generateAI();
+}
+
 // ===== Init =====
 renderPhotographerList();
 renderDates();
@@ -2270,6 +3004,9 @@ renderTimes();
 renderBookingPackages();
 renderGallery();
 renderProducts();
+renderAIPhotoStrip();
+renderAIScenes();
+renderAIOutfits();
 updateSummary();
 </script>
 </body>
